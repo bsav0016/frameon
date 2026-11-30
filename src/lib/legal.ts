@@ -5,7 +5,7 @@ export interface LegalSection {
   body: string;
 }
 
-export const LEGAL_UPDATED = 'November 11, 2026';
+export const LEGAL_UPDATED = 'November 30, 2026';
 
 export const TERMS: LegalSection[] = [
   {
@@ -57,11 +57,15 @@ export const PRIVACY: LegalSection[] = [
   },
   {
     heading: 'Service providers',
-    body: 'FrameOn runs on Google Firebase (authentication, database, file storage and server functions), Stripe (payments) and Sentry (crash and error reports).',
+    body: 'FrameOn runs on Google Firebase (authentication, database, file storage and server functions), Stripe (payments), Sentry (crash and error reports) and GoatCounter (visit counts for the website).',
   },
   {
     heading: 'Crash reports',
     body: 'If the app crashes or hits an unexpected error, it sends a report to Sentry with the error, what the app was doing, your device model and operating system, the app version and an anonymous account id. Reports never include your email, name, address, photos or messages, and they are used only to find and fix bugs.',
+  },
+  {
+    heading: 'Website visits',
+    body: 'The FrameOn website (not the app) counts how many people visit each page using GoatCounter, a visitor counter that sets no cookies and does not store your IP address. For each visit it keeps the page, the site the visit came from (for example a search engine), your browser, screen size and country, and we see only totals. Nothing from it is linked to an account.',
   },
   {
     heading: 'Your choices',

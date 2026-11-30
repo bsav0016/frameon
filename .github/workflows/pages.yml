@@ -3,7 +3,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ['src/lib/legal.ts', 'src/lib/growth.ts', 'scripts/build-site.mjs', 'assets/images/logo.png', '.github/workflows/pages.yml']
+    paths: ['scripts/analytics.js', 'src/lib/legal.ts', 'src/lib/growth.ts', 'scripts/build-site.mjs', 'assets/images/logo.png', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,13 @@ jobs:
       - run: node scripts/build-site.mjs
         env:
           SUPPORT_EMAIL: ${{ vars.SUPPORT_EMAIL }}
+      # Visitor counter (GoatCounter), on by default. The repository variable GOATCOUNTER_CODE set to off leaves it out (any
+      # other value is used as a different GoatCounter site code). Added to the built copy, never committed. See docs/SITE_VISITS.md.
+      - name: Add the visitor counter
+        env:
+          GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
+        run: node scripts/analytics.js site-out
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site-out
