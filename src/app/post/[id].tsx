@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { Image } from 'expo-image';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Platform, Pressable, Share, StyleSheet, View } from 'react-native';
 
 import { StarRating } from '@/components/star-rating';
@@ -15,6 +15,7 @@ import { isVisibleTo } from '@/lib/moderation';
 import { friendlyError } from '@/lib/auth-api';
 import { postShareMessage } from '@/lib/growth';
 import { moderateContent } from '@/lib/moderation-api';
+import { maybeAskAfterOwnerView } from '@/lib/review-prompt';
 import { useCanSell, useComments, useIsModerator, useMyRating, usePost, useProfile, useRefreshLists, useUid } from '@/lib/queries';
 import { userHref } from '@/lib/routes';
 
@@ -42,6 +43,14 @@ export default function PostDetailScreen() {
   const [price, setPrice] = useState('');
   const [quantity, setQuantity] = useState('');
   const [saving, setSaving] = useState(false);
+
+  // When the signed-in person looks at one of their own posts that others have rated well, that is a good moment to ask
+  // the store for a rating (see lib/review-prompt.ts for when it really does).
+  const ownCount = post.data && post.data.ownerUid === uid && post.data.status === 'active' ? post.data.ratingCount : null;
+  const ownSum = post.data ? post.data.ratingSum : 0;
+  useEffect(() => {
+    if (ownCount !== null) void maybeAskAfterOwnerView(ownCount, ownSum);
+  }, [ownCount, ownSum]);
 
   if (post.isLoading) {
     return (
