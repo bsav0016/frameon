@@ -47,6 +47,8 @@ How the live backend is watched, recovered and deployed is in [docs/operations.m
 
 Posts and profiles can be shared from the app (plain text and a link, no image), the website has a landing page, and store links carry campaign tags so installs can be told apart in App Store Connect. See [docs/growth.md](docs/growth.md).
 
+The app asks the store for its rating dialog at one moment only (`src/lib/review-prompt.ts`): when the signed-in person opens one of their own posts that has at least 3 ratings averaging 4 stars or more, and they first looked at one of their own posts at least 5 days ago. It never asks more than once in 120 days or more than three times, waits 1.5 seconds so the good news is seen first, and does nothing in development builds. The state is two things on the phone (the first view, when it asked); nothing is sent anywhere, and the store decides whether the dialog really appears. `expo-store-review` is a native module, so it ships with a store build, not an over-the-air update.
+
 ## Layout
 
 - `src/app` routes (expo-router); `(auth)` when signed out, `(tabs)` when signed in
