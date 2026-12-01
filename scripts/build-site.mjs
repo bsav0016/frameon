@@ -5,6 +5,8 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import moreApps from './moreApps.js';
+
 import { appStoreLink, playStoreLink } from '../src/lib/growth.ts';
 import { LEGAL_UPDATED, PRIVACY, TERMS } from '../src/lib/legal.ts';
 
@@ -41,7 +43,7 @@ const page = (title, description, body) => `<!doctype html>
 <link rel="icon" href="/frameon/assets/icon.png"><style>${css}</style></head>
 <body><header><img src="/frameon/assets/icon.png" alt="FrameOn icon"><a href="/frameon/">FrameOn</a>
 <nav><a href="/frameon/privacy/">Privacy</a><a href="/frameon/terms/">Terms</a><a href="/frameon/support/">Support</a></nav></header>
-<main>${body}</main><footer>&copy; ${new Date().getFullYear()} FrameOn</footer></body></html>`;
+<main>${body}</main><footer>&copy; ${new Date().getFullYear()} FrameOn<br>${moreApps.moreFrom('frameon')}</footer></body></html>`;
 
 const legalBody = (heading, sections) =>
   `<h1>${heading}</h1><p class="muted">Last updated ${esc(LEGAL_UPDATED)}</p><div class="card">${sections
